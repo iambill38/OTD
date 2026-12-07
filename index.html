@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTD - Outfit of the Day</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Outfit of the Day</h1>
+
+    <form id="search-form" class="glass">
+      <input type="text" id="city-input" placeholder="Type a city name" autocomplete="off" required />
+      <button type="submit">Search</button>
+    </form>
+
+    <ul id="city-results"></ul>
+
+    <section id="weather" class="glass" hidden>
+      <h2 id="city-name"></h2>
+      <p>Temperature now: <span id="temperature"></span></p>
+      <p>Feels like: <span id="feels-like"></span></p>
+      <p>Chance of rain today (highest): <span id="rain-chance"></span></p>
+      <p>UV index today (highest): <span id="uv-index"></span></p>
+    </section>
+
+    <p id="status"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

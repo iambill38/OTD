@@ -1,0 +1,154 @@
+/* ===== Palette ===== */
+:root {
+  --baby-blue: #89CFF0;   /* base background */
+  --sky-deep: #3C8DBC;    /* accents, buttons, focus rings */
+  --mist: #E8F6FD;        /* lightest tint, used in the gradient */
+  --ink: #0B2A3C;         /* main text, dark navy for readability */
+
+  --glass-fill: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --radius: 18px;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  /* Soft sky-deep glow behind the panel, over a mist-to-baby-blue gradient */
+  background:
+    radial-gradient(circle at 50% 35%, rgba(60, 141, 188, 0.45), transparent 60%),
+    linear-gradient(to bottom, var(--mist), var(--baby-blue));
+  background-attachment: fixed;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+p {
+  margin: 6px 0;
+}
+
+/* ===== Glass panels (search, weather, outfit list) ===== */
+.glass {
+  /* Solid fallback for browsers without backdrop-filter */
+  background: var(--mist);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(11, 42, 60, 0.12);
+  padding: 16px;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* ===== Search ===== */
+#search-form {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font-size: 1rem; /* 16px or larger stops iPhones zooming in */
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid var(--sky-deep);
+  border-radius: 12px;
+}
+
+/* Flat buttons: white fill with dark text, so text contrast stays high */
+button {
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 1px solid var(--sky-deep);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* ===== City results (flat list rows) ===== */
+#city-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#city-results button {
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+}
+
+/* ===== Status line ===== */
+#status {
+  min-height: 1.2em;
+  text-align: center;
+}
+
+/* ===== Focus: visible on every button and input ===== */
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--sky-deep);
+  outline-offset: 2px;
+}
+
+/* ===== Motion: one gentle fade-in when weather loads ===== */
+#weather {
+  animation: fade-in 0.5s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #weather {
+    animation: none;
+  }
+}
