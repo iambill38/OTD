@@ -8,26 +8,139 @@
 </head>
 <body>
   <main>
-    <h1>Outfit of the Day</h1>
-
-    <form id="search-form" class="glass">
-      <input type="text" id="city-input" placeholder="Type a city name" autocomplete="off" required />
-      <button type="submit">Search</button>
-    </form>
-
-    <ul id="city-results"></ul>
-
-    <section id="weather" class="glass" hidden>
-      <h2 id="city-name"></h2>
-      <p>Temperature now: <span id="temperature"></span></p>
-      <p>Feels like: <span id="feels-like"></span></p>
-      <p>Chance of rain today (highest): <span id="rain-chance"></span></p>
-      <p>UV index today (highest): <span id="uv-index"></span></p>
+    <!-- Welcome panel (Slice 1, task 7; Slice 2, tasks 5 and 6): shown first, centred on the page -->
+    <section id="welcome-screen" class="glass">
+      <h1>Welcome to Outfit of the Day</h1>
+      <p>Not sure what to wear? OTD checks the weather for any city, tells you what to put on, and matches those suggestions to clothes you already own.</p>
+      <p>Create an account to save your wardrobe and favourite cities, or log in if you already have one.</p>
+      <button type="button" id="create-account-button">Create account</button>
+      <button type="button" id="login-button">Log in</button>
     </section>
 
-    <p id="status"></p>
+    <!-- Log-in form (Slice 2, task 6) -->
+    <section id="login-panel" class="glass" hidden>
+      <h2>Log in</h2>
+
+      <form id="login-form">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" maxlength="30" autocomplete="username" required />
+
+        <label for="login-pin">4-digit PIN</label>
+        <input type="password" id="login-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required />
+
+        <div class="form-buttons">
+          <button type="submit" id="login-submit">Log in</button>
+          <button type="button" id="login-back">Back</button>
+        </div>
+      </form>
+
+      <p id="login-status"></p>
+    </section>
+
+    <!-- Sign-up form (Slice 2, task 5): one panel, not separate screens -->
+    <section id="signup-panel" class="glass" hidden>
+      <h2>Create your account</h2>
+
+      <form id="signup-form">
+        <label for="signup-username">Username</label>
+        <input type="text" id="signup-username" maxlength="30" autocomplete="username" required />
+
+        <label for="signup-pin">4-digit PIN</label>
+        <input type="password" id="signup-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required />
+
+        <label for="signup-pin-again">Enter your PIN again</label>
+        <input type="password" id="signup-pin-again" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" required />
+
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" autocomplete="email" required />
+
+        <label for="signup-question">Recovery question</label>
+        <select id="signup-question" required>
+          <option value="">Choose a question</option>
+          <option value="First pet's name?">First pet's name?</option>
+          <option value="City where you were born?">City where you were born?</option>
+          <option value="Name of your first school?">Name of your first school?</option>
+          <option value="Favourite childhood book?">Favourite childhood book?</option>
+        </select>
+
+        <label for="signup-answer">Recovery answer</label>
+        <input type="text" id="signup-answer" autocomplete="off" required />
+
+        <div class="form-buttons">
+          <button type="submit" id="signup-submit">Create account</button>
+          <button type="button" id="signup-back">Back</button>
+        </div>
+      </form>
+
+      <p id="signup-status"></p>
+    </section>
+
+    <!-- The whole app on one page, hidden until an account is created or you log in -->
+    <div id="app-screen" hidden>
+      <h1>Outfit of the Day</h1>
+
+      <!-- Home greeting (Slice 1, task 8; name added in Slice 2; log out added in Slice 2, task 9) -->
+      <section id="home-greeting" class="glass">
+        <h2 id="greeting">Hi there!</h2>
+        <p>Search a city below to see what to wear today.</p>
+        <button type="button" id="logout-button">Log out</button>
+      </section>
+
+      <!-- Shown only when the wardrobe is empty (Slice 1, task 8) -->
+      <div id="wardrobe-prompt" class="glass" hidden>
+        <p>Your wardrobe is empty. Add a few items so the app can match them to today's suggestions.</p>
+        <button type="button" id="go-to-wardrobe">Add wardrobe items</button>
+      </div>
+
+      <form id="search-form" class="glass">
+        <input type="text" id="city-input" placeholder="Type a city name" autocomplete="off" required />
+        <button type="submit">Search</button>
+      </form>
+
+      <ul id="city-results"></ul>
+
+      <section id="weather" class="glass" hidden>
+        <h2 id="city-name"></h2>
+        <p>Temperature now: <span id="temperature"></span></p>
+        <p>Feels like: <span id="feels-like"></span></p>
+        <p>Chance of rain today (highest): <span id="rain-chance"></span></p>
+        <p>UV index today (highest): <span id="uv-index"></span></p>
+
+        <h3>What to wear</h3>
+        <ul id="suggestions"></ul>
+
+        <button type="button" id="save-favourite">Save as favourite</button>
+      </section>
+
+      <section id="favourites-panel" class="glass">
+        <h2>Favourite cities</h2>
+        <p id="favourites-empty">No favourite cities yet. Search a city and save it.</p>
+        <ul id="favourites-list"></ul>
+      </section>
+
+      <section id="wardrobe-panel" class="glass">
+        <h2>My wardrobe</h2>
+
+        <form id="wardrobe-form">
+          <input type="text" id="wardrobe-name" placeholder="Item name, e.g. Black raincoat" autocomplete="off" required />
+          <select id="wardrobe-category" required></select>
+          <div class="form-buttons">
+            <button type="submit" id="wardrobe-submit">Add item</button>
+            <button type="button" id="wardrobe-cancel" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <p id="wardrobe-status"></p>
+        <p id="wardrobe-empty">Your wardrobe is empty. Add an item above.</p>
+        <ul id="wardrobe-list"></ul>
+      </section>
+
+      <p id="status"></p>
+    </div>
   </main>
 
+  <script src="config.js"></script>
+  <script src="rules.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
